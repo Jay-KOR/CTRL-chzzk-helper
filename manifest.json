@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "CTRL Chzzk Helper",
+  "version": "1.0.0",
+  "description": "CTRL 웹앱에서 치지직용 Naver 로그인 쿠키를 버튼 한 번으로 가져옵니다.",
+  "permissions": ["cookies"],
+  "host_permissions": [
+    "https://*.naver.com/*",
+    "https://chzzk.naver.com/*",
+    "https://ctrl-stream.web.app/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://ctrl-stream.web.app/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
